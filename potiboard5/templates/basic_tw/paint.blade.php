@@ -900,7 +900,7 @@ let timerID = 10;
 <div class="pch_download">
 <A href="{{$pchfile}}" target="_blank" rel="nofollow noopener noreferrer">Download</A><br>
 <small>Datasize : {{$datasize}} KB</small><br>
-<a href="{{$self}}?res={{$oyano}}#{{$no}}">{{$title}}</a> / <a href="javascript:close()">關閉</a>
+<a href="{{$self}}?res={{$oyano}}#{{$no}}">{{$title}}</a> / <a href="#" onclick="window.close();return false;">關閉</a>
 </div>
 @endif
 <!--動画表示モード ここまで-->

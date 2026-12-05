@@ -103,7 +103,7 @@
 		@if($notmp)
 		<div class="error_mesage">
 			找不到圖片。
-			<br><a href="#" onclick="javascript:window.history.back(-1);return false;">返回</a>
+			<br><a href="#" onclick="history.back();return false;">返回</a>
 		</div>
 		@endif
 		@if($tmp)
@@ -376,7 +376,7 @@
 							<input type="hidden" name="del[]" value="{{$del['no']}}">
 							<input type="hidden" name="pass" value="{{$pass}}">
 							<input type="hidden" name="mode" value="edit">
-							<a href="javascript:form{{$del['no']}}.submit()">{{$del['no']}}</a>
+							<a href="#" onclick="this.closest('form').submit();return false;">{{$del['no']}}</a>
 						</form>
 					</th>
 					<td><small>{{$del['now']}}</small></td>
@@ -409,7 +409,7 @@
 					</strong>
 				</form>
 				@else
-				<a href="javascript:form_page{{$del_page['no']}}.submit()">{{$del_page['pageno']}}</a></form>
+				<a href="#" onclick="this.closest('form').submit();return false;">{{$del_page['pageno']}}</a></form>
 				@endif
 				]
 			</div>
@@ -434,7 +434,7 @@
 		</header>
 		<div class="error_mesage">
 			{!!$mes!!}
-			<br><a href="#" onclick="javascript:window.history.back(-1);return false;">返回</a>
+			<br><a href="#" onclick="history.back();return false;">返回</a>
 		</div>
 
 		@endif
