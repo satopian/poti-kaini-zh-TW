@@ -303,6 +303,7 @@ vertical-align: middle;
  --}}
 @if($paint_mode) 
 @if($chickenpaint)
+</header>
 
 <div id="chickenpaint-parent"></div>
 <p></p>
@@ -402,7 +403,7 @@ vertical-align: middle;
 				</select>
 			</span>
 			@endif
-			<button class="button" type="button" id="neo-appletfit" onclick="appFit.onClick()">應用適應</button>
+			<button class="button" type="button" id="neo-appletfit">應用適應</button>
 </div>
 </nav>
 </header>
@@ -672,8 +673,8 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 <option>12</option>
 <option>13</option>
 <option>14</option>
-					</SELECT><input class="form gradationColorInputText" type="text" name="pst" size="8" onKeyPress="Chenge_()" onChange="Chenge_()">
-					<input class="gradationColorInputColorPicker" type="color" name="colorPickerPst" size="8"  onChange="colorPickerChange()" value="#ffffff"><br>
+					</SELECT><input class="form gradationColorInputText" type="text" name="pst" size="8">
+					<input class="gradationColorInputColorPicker" type="color" name="colorPickerPst" onChange="colorPickerChange()" value="#ffffff"><br>
 <SELECT name="p_ed" onChange="GetPalette()">
 <option>1</option>
 <option>2</option>
@@ -694,9 +695,9 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 <div id="psft"></div>
 </FORM>
 </div>
-<Script>
+<script>
 if(DynamicColor) PaletteListSetColor();
-</Script>
+</script>
 </div>
 </div>
 <!--動的パレット制御関連 ここまで-->
@@ -861,6 +862,7 @@ let timerID = 10;
 @if($type_neo)
 	<div class="neo-applet-pch" data-width="{{$w}}" data-height="{{$h}}"></div>
 	<script>
+	"use strict";
 	Neo.params ={
 		pch:{
 		image_width:{{$picw}},
@@ -1016,6 +1018,7 @@ let timerID = 10;
 </div>
 
 <script>
+	"use strict";
 	// 新規投稿時にのみ、同じスレッドに投稿するボタンを表示
 	document.getElementById('select_post').addEventListener('change', function() {
 		const idx=document.getElementById('select_post').selectedIndex;
@@ -1046,7 +1049,8 @@ let timerID = 10;
 
 <!--JavaScriptの実行(クッキーを読込み、フォームに値をセット)-->
 <script>
-	document.addEventListener('DOMContentLoaded',l,false);
+"use strict";
+document.addEventListener('DOMContentLoaded',l,false);
 </script>
 </div>
 <script src="lib/{{$jquery}}"></script>
@@ -1073,6 +1077,7 @@ class appletFit{
 		this.neo_origAppW = {{$w}};
 		this.neo_origAppH = {{$h}};
 		this.resizeTicking = false;
+		this.appFitBtn = document.getElementById("neo-appletfit");
 		this.updateWidthHeight();
 		this.hideButton();
 		this.listener();
@@ -1099,14 +1104,13 @@ class appletFit{
 			@endif
 		}
 		}
-	onClick(){
+	handleClick(){
 		this.view = @if($useneo) document.getElementById("neo-pageView"); @else document.paintbbs; @endif
 		if(!this.view){
 			return;
 		}
 		this.isFit = !this.isFit;
-		const btn = document.getElementById("neo-appletfit");
-		btn.textContent = this.isFit ? this.fitLabel.on : this.fitLabel.off;
+		this.appFitBtn.textContent = this.isFit ? this.fitLabel.on : this.fitLabel.off;
 		this.applyFit();
 		@if($useneo)
 		Neo.resizeCanvas();
@@ -1126,13 +1130,14 @@ class appletFit{
 		@if(!$useneo)
 		this.updateWidthHeight();
 		if(this.newWidth<this.neo_origAppW||this.newHeight<this.neo_origAppH){
-			document.getElementById("neo-appletfit").style.display="none";
+			this.appFitBtn.style.display="none";
 		}else{
-			document.getElementById("neo-appletfit").style.display="";
+			this.appFitBtn.style.display="";
 		}
 		@endif
 	}
 	listener(){
+		this.appFitBtn.addEventListener("click", () => this.handleClick());
 		// 画面サイズが変わったとき(フィット中だけ追従)
 		window.addEventListener("resize", () => {
 			this.hideButton();
