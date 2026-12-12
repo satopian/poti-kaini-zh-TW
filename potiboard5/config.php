@@ -561,8 +561,6 @@ define("COMMENT_LIMIT_HIGH", "80");
 define("LANG", "English");
 
 /* ---------- SNS share function advanced settings ---------- */
-//Include Mastodon and Misskey servers in the share function 是:1 否:0
-define("SWITCH_SNS","1");
 
 // Servers displayed in the list when sharing on SNS
 //Example ["Display name","https://example.com (SNS server URL)"], (comma is required at the end)
