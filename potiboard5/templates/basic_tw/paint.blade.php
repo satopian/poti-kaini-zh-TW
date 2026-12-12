@@ -383,7 +383,7 @@ vertical-align: middle;
 		<nav>
 			<div style= "max-width:calc({{$w}}px + 176px);min-width:max-content" id="self2"> [<a href="{{$self2}}">返回</a>] 
 				@if($useneo) 
-				<span class="nts_radiowrap">工具
+				<span class="nts_radiowrap" id="neo-tool-side">工具
 					<input type="radio" name="1" id="1" data-value="true" class="nts_radio"><label class="ntslabel" for="1">置左</label>
 					<input type="radio" name="1" id="2" data-value="false" checked="checked" class="nts_radio"><label class="ntslabel" for="2">置右</label>
 				</span>
@@ -579,7 +579,7 @@ Neo.params ={
 <INPUT type="button" VALUE="更新" data-dn-palette-click="PaletteRenew">
 <INPUT type="button" VALUE="刪除" data-dn-palette-click="PaletteDel"><br>
 <INPUT type="button" VALUE="變亮" data-dn-palette-click="P_Effect" data-dn-palette-arg="10">
-<INPUT type="button" VALUE="變暗" data-dn-palette-arg="-10">
+<INPUT type="button" VALUE="變暗" data-dn-palette-click="P_Effect" data-dn-palette-arg="-10">
 <INPUT type="button" VALUE="反轉" data-dn-palette-click="P_Effect" data-dn-palette-arg="255">
 	<hr class="palette_hr">
 @if($useneo)

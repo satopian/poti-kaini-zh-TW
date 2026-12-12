@@ -256,7 +256,7 @@
 				<tr>
 					<td class="post_table_title">密碼</td>
 					<td><input type="password" name="pwd" value="" class="post_input_pass" autocomplete="current-password">
-						<span class="howtoedit">(用於編輯和删除文章，請使用英數組合)</span>
+						<span class="howtoedit">(用於編輯和刪除文章，請使用英數組合)</span>
 					</td>
 				</tr>
 				<tr>

@@ -194,7 +194,7 @@
 					<td>
 						<input type="file" name="upfile" accept="image/*">
 						<div id="remove_attachment_btn" style="display:none">[<a href="#">移除附件</a>]</div>
-						<img id="attach_preview" style="max-width:200px;max-height:200px; display:block;" alt="preview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">
+						<img id="attach_preview" style="max-width:200px;max-height:200px; display:none;" alt="preview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">
 					</td>
 				</tr>
 				@endif
@@ -218,7 +218,7 @@
 				<tr>
 					<td class="post_table_title">密碼</td>
 					<td><input type="password" name="pwd" value="" class="post_input_pass" autocomplete="current-password">
-						<span class="howtoedit">(用於編輯和删除文章，請使用英數組合)</span>
+						<span class="howtoedit">(用於編輯和刪除文章，請使用英數組合)</span>
 					</td>
 				</tr> @endif
 				<tr>
@@ -232,7 +232,7 @@
 							@if($regist)
 							@if($upfile)
 							<li>當寬超過 {{$maxw_px}}px，高超過 {{$maxh_px}}px，添附的圖片會按比例縮小。</li>
-							<li>當寬超過 {{$maxw}}px，高超過 {{$maxw}}px，圖片將會顯示為縮略圖。</li>
+							<li>當寬超過 {{$maxw}}px，高超過 {{$maxh}}px，圖片將會顯示為縮略圖。</li>
 							<li>添附的圖片檔案大小限制為 {{$maxkb}} KB。</li>
 							{!!$addinfo!!}
 							@endif
@@ -330,7 +330,7 @@
 		</header>
 		<div class="centering">
 			<p>
-				選取您要刪除文章的複選框，然後點擊刪除安鈕。<br>
+				選取您要刪除文章的複選框，然後點擊刪除按鈕。<br>
 				<span class="hensyu"></span>
 			</p>
 			<form action="{{$self}}" method="post">
