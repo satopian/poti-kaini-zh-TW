@@ -899,10 +899,13 @@ let timerID = 10;
 <small>Datasize : {{$datasize}} KB</small><br>
 <a href="{{$self}}?res={{$oyano}}#{{$no}}">{{$title}}</a> / <a href="#" data-action="close">關閉</a>
 </div>
+<script src="lib/{{$jquery}}"></script>
+<script src="{{$skindir}}js/basic_common.js?{{$ver}}"></script>
 @endif
 <!--動画表示モード ここまで-->
-{{-- <!--コンティニューモード --> --}}
-{{-- 
+	{{--
+	<!--コンティニューモード --> --}}
+	{{--
 // continue_mode…コンティニューモードのとき true が入る
 // home…ホームページURL
 // self…POTI-boardのスクリプト名
@@ -934,7 +937,9 @@ let timerID = 10;
     <Script src="loadcookie.js?{{$ver}}"></script>
     <!--画像と描画時間-->
  	<div class="continue_img">
-<img src="{{$picfile}}" width="{{$picw}}" height="{{$pich}}" alt="@if($sub){{$sub}} @endif @if($name) by {{$name}} @endif{{$picw}} x {{$pich}}" title="@if($sub){{$sub}} @endif @if($name) by {{$name}} @endif{{$picw}} x {{$pich}}">
+			<img src="{{$picfile}}" width="{{$picw}}" height="{{$pich}}"
+				alt="@if($sub){{$sub}} @endif @if($name) by {{$name}} @endif{{$picw}} x {{$pich}}"
+				title="@if($sub){{$sub}} @endif @if($name) by {{$name}} @endif{{$picw}} x {{$pich}}">
    </div>
     <div class="continue_painttime">@if($painttime) 繪圖時間：{{$painttime}}@endif</div>
     <!--コンティニューフォーム欄-->
@@ -988,13 +993,13 @@ let timerID = 10;
 	@if($use_klecks)<option value="klecks">Klecks</option>@endif
  </select>
  @endif 
- {{-- 選択メニューを出さない時に起動するアプリ --}}
+{{-- 選択メニューを出さない時に起動するアプリ --}}
  @if($app_to_use)
  <input type="hidden" name="shi" value="{{$app_to_use}}">
  @endif
 
 @if($use_select_palettes) 
-<span class="palette_type">PALETTE</span> <select name="selected_palette_no" title="パレット" class="paint_select palette_type">{!!$palette_select_tags!!}</select>
+<span class="palette_type">PALETTE</span> <select name="selected_palette_no" title="PALETTE" class="paint_select palette_type">{!!$palette_select_tags!!}</select>
 @endif
 <span class="input_disp_none"><input type="text" value="" autocomplete="username"></span>
 <span class="nk" id="span_cont_pass">密碼<input type="password" name="pwd" value="" class="paint_password" autocomplete="current-password"></span>
@@ -1018,7 +1023,7 @@ let timerID = 10;
 	// 新規投稿時にのみ、同じスレッドに投稿するボタンを表示
 	document.getElementById('select_post').addEventListener('change', function() {
 		const idx=document.getElementById('select_post').selectedIndex;
-		console.log(idx);
+		// console.log(idx);
 		const cont_paint_same_thread=document.getElementById('span_cont_paint_same_thread');
 		const cont_pass=document.getElementById('span_cont_pass');
 		if(idx === 1){
@@ -1054,10 +1059,10 @@ document.addEventListener('DOMContentLoaded',l,false);
 @endif
 <!--コンティニューモード ここまで-->
 <footer>
-	{{--著作権表示 削除しないでください--> --}}
+	{{--著作権表示 削除しないでください--}}
 	@include('parts.copyright')
 </footer>
-@if(!$chickenpaint)
+@if($paint_mode && !$chickenpaint)
 <script>
 //Petit Note (c)さとぴあ @satopian 2021-2026 MIT License
 //https://paintbbs.sakura.ne.jp/
@@ -1133,7 +1138,12 @@ class appletFit{
 		@endif
 	}
 	listener(){
+		if (!this.appFitBtn) {
+			console.warn("#neo-appletfit not found. The fit button is disabled.");
+			return;
+		}
 		this.appFitBtn.addEventListener("click", () => this.handleClick());
+
 		// 画面サイズが変わったとき(フィット中だけ追従)
 		window.addEventListener("resize", () => {
 			this.hideButton();
@@ -1153,6 +1163,7 @@ if (document.getElementById("neo-appletfit")) {
 	new appletFit();
 }
 
+@if($useneo)
 document.addEventListener('DOMContentLoaded',()=>{
 
 	const neo_toolSide = document.getElementById('neo-tool-side');
@@ -1166,7 +1177,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 				}
 			});
 		}
-		@if($useneo)
 		/** 0-5の範囲で手ぶれ補正の初期値を設定する*/
 		Neo.setStabilizeLevel(1);
 		/** 手ぶれ補正のレベルを設定*/
@@ -1176,10 +1186,9 @@ document.addEventListener('DOMContentLoaded',()=>{
 				Neo.setStabilizeLevel(e.target.value);
 			});
 		}
-		@endif
-});
+	});
+@endif
 
-@if($paint_mode && !$chickenpaint)
 /**
  *  動的パレット(Dynamic Palette)の操作を属性で受ける。値は対応表にあるものだけ実行する
  */
@@ -1205,7 +1214,6 @@ for (const name of ["Palette", "grad"]) {
   dnPaletteListen(form, "change", "data-dn-palette-change", dnPaletteChange);
   dnPaletteListen(form, "mouseover", "data-dn-palette-mouseover", dnPaletteMouseover);
 }
-@endif
 </script>
 @endif
 </body>
