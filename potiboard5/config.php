@@ -702,3 +702,16 @@ define("CHECK_PASSWORD_INPUT_ERROR_COUNT", "0");
 // 設為 1 時，將拒絕來自已停用 JavaScript 的用戶端的提交。
 // 若 common.js 非相容版本，也會被拒絕。
 define("REJECT_WITHOUT_JAVASCRIPT", "1"); 
+
+/* v7 範本相容設定 */
+
+// 此設定項目僅為相容性而存在。
+
+// 在 v8.x 中,為了防止機器人攻擊,已將「投稿」「續繪」「過程」的呼叫方式從 GET 參數改為 POST 請求。
+// 但是,如果只接受 POST 請求,就無法接收 v7.x 所使用的 GET 參數值。
+// 因此,新增了此設定項目,以便繼續使用 v7.x 規格的範本。
+
+// 是否使用 v7.x 形式的範本?:(是: 1,否: 0)
+define("USE_V7_COMPATIBLE_TEMPLATE", "0");
+
+// 預設值為「否」:0。
