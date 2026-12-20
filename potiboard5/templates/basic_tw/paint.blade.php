@@ -1051,7 +1051,7 @@ let timerID = 10;
 <!--JavaScriptの実行(クッキーを読込み、フォームに値をセット)-->
 <script>
 "use strict";
-document.addEventListener('DOMContentLoaded',l,false);
+document.addEventListener('DOMContentLoaded',()=>l(),false);
 </script>
 </div>
 <script src="lib/{{$jquery}}"></script>

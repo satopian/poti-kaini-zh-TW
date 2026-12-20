@@ -308,6 +308,7 @@ class processsearch {
 	$dat['self2']=PHP_SELF2;
 
 	//HTML出力
+	$dat['csp_nonce'] = (new CSP_Nonce())->csp_nonce();
 	htmloutput('search',$dat);
 
 	}

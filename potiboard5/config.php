@@ -1,6 +1,6 @@
 <?php
 /*
-  * POTI-board EVO v6.77.1 lot.20250530
+  * POTI-board EVO v8.01.3 lot.20261220
   * POTI-board redevelopment team >> https://paintbbs.sakura.ne.jp/poti/
   *
   * configuration file of POTI-board EVO
@@ -702,6 +702,35 @@ define("CHECK_PASSWORD_INPUT_ERROR_COUNT", "0");
 // 設為 1 時，將拒絕來自已停用 JavaScript 的用戶端的提交。
 // 若 common.js 非相容版本，也會被拒絕。
 define("REJECT_WITHOUT_JAVASCRIPT", "1"); 
+
+// 使用 CSP nonce 來限制內嵌 JavaScript 的執行。
+// 是：1　否：0
+define("USE_CSPNONCE", "0");
+
+// 注意：啟用此設定可提升安全性，但可能導致範本中的 JavaScript 無法運作。
+// 若您使用來自外部網站的 JavaScript（例如 CDN 或 Google Analytics），
+// 還必須將這些網域加入下方的允許清單。
+
+// 允許清單
+// 當 USE_CSPNONCE 設為 1 時，不在此清單中的外部網站腳本
+// 將基於安全考量而被封鎖。
+// 若要使用 Google Analytics 或 CDN 等外部腳本，
+// 請以 "https://網域名稱" 的格式加入。
+// 若有多個項目，請以逗號分隔。
+
+$csp_allow_hosts = [
+	'https://www.googletagmanager.com',
+	// 'https://www.google-analytics.com',
+	// 'https://cdn.jsdelivr.net/',
+];
+
+// 若您已自訂範本，
+// 請閱讀「啟用 CSP nonce 時的範本撰寫方式」：
+// https://github.com/satopian/poti-kaini-EN/blob/main/README_CSP_nonce_en.md
+
+// 若您已自訂範本,
+// 請閱讀「啟用 CSP nonce 時的範本撰寫方式」:
+// https://github.com/satopian/poti-kaini-EN/blob/main/README_CSP_nonce_en.md
 
 /* v7 範本相容設定 */
 
