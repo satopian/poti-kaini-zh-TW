@@ -705,14 +705,14 @@ define("REJECT_WITHOUT_JAVASCRIPT", "1");
 
 // 使用 CSP nonce 來限制內嵌 JavaScript 的執行。
 // 是：1　否：0
-define("USE_CSPNONCE", "0");
+define("USE_CSP_NONCE", "0");
 
 // 注意：啟用此設定可提升安全性，但可能導致範本中的 JavaScript 無法運作。
 // 若您使用來自外部網站的 JavaScript（例如 CDN 或 Google Analytics），
 // 還必須將這些網域加入下方的允許清單。
 
 // 允許清單
-// 當 USE_CSPNONCE 設為 1 時，不在此清單中的外部網站腳本
+// 當 USE_CSP_NONCE 設為 1 時，不在此清單中的外部網站腳本
 // 將基於安全考量而被封鎖。
 // 若要使用 Google Analytics 或 CDN 等外部腳本，
 // 請以 "https://網域名稱" 的格式加入。
